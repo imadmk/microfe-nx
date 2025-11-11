@@ -20,5 +20,8 @@
         ]
       }
     }
+  },
+  "devDependencies": {
+    "remote3": "workspace:*"
   }
 }

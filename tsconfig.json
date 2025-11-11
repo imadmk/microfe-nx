@@ -26,6 +26,12 @@
     },
     {
       "path": "./apps/react/with-remotes/remote2"
+    },
+    {
+      "path": "./apps/remote3-e2e"
+    },
+    {
+      "path": "./apps/remote3"
     }
   ]
 }

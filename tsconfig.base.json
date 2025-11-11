@@ -21,6 +21,11 @@
     "customConditions": [
       "@microfe-nx/source"
     ],
-    "baseUrl": "."
-  }
+    "baseUrl": ".",
+    "paths": {
+      "remote3/Module": [
+        "apps/remote3/src/remote-entry.ts"
+      ],
+    }
+  },
 }

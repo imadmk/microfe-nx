@@ -15,7 +15,8 @@ const config: ModuleFederationConfig = {
     *
     */
   remotes: [
-  ],
+  'remote3',
+],
 };
 
 /**
