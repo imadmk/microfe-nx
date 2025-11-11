@@ -1,5 +1,24 @@
 {
-  "name": "@microfe-nx/host",
+  "name": "host",
   "version": "0.0.1",
-  "private": true
+  "private": true,
+  "nx": {
+    "name": "host",
+    "targets": {
+      "serve": {
+        "options": {
+          "port": 4200
+        },
+        "dependsOn": [
+          "typecheck"
+        ]
+      },
+      "build": {
+        "dependsOn": [
+          "^build",
+          "typecheck"
+        ]
+      }
+    }
+  }
 }

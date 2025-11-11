@@ -723,7 +723,7 @@
                 </p>
                 
                 <a
-                  href="https://cloud.nx.app/connect/K9C8wFjtmD"
+                  href=""
                   target="_blank"
                   rel="noreferrer"
                 >

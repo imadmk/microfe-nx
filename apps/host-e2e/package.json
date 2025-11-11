@@ -1,10 +1,10 @@
 {
-  "name": "@microfe-nx/host-e2e",
+  "name": "host-e2e",
   "version": "0.0.1",
   "private": true,
   "nx": {
     "implicitDependencies": [
-      "@microfe-nx/host"
+      "host"
     ]
   }
 }

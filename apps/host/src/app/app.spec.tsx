@@ -11,6 +11,6 @@ describe('App', () => {
 
   it('should have a greeting as the title', () => {
     const { getAllByText } = render(<BrowserRouter><App /></BrowserRouter>);
-    expect(getAllByText(new RegExp('Welcome @microfe-nx/host', 'gi')).length > 0).toBeTruthy();
+    expect(getAllByText(new RegExp('Welcome host', 'gi')).length > 0).toBeTruthy();
   });
 });
