@@ -2,7 +2,8 @@
   "compilerOptions": {
     "composite": true,
     "declarationMap": true,
-    "emitDeclarationOnly": true,
+    // this is problematic for dts build process
+    // "emitDeclarationOnly": true,
     "importHelpers": true,
     "isolatedModules": true,
     "lib": [
@@ -18,14 +19,19 @@
     "skipLibCheck": true,
     "strict": true,
     "target": "es2022",
+    "jsx": "react-jsx",
     "customConditions": [
       "@microfe-nx/source"
     ],
-    "baseUrl": ".",
     "paths": {
       "remote3/Module": [
         "apps/remote3/src/remote-entry.ts"
       ],
-    }
+      "remote3/RemoteButton": [
+        "apps/remote3/src/components/remote-button"
+      ]
+    },
+    "baseUrl": ".",
+    "rootDir": "."
   },
 }

@@ -4,6 +4,7 @@ const config: ModuleFederationConfig = {
   name: 'remote3',
   exposes: {
     './Module': './src/remote-entry.ts',
+    './RemoteButton': './src/components/remote-button',
   },
 };
 

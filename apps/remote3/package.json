@@ -28,6 +28,12 @@
       "types": "./src/remote-entry.ts",
       "import": "./src/remote-entry.ts",
       "default": "./src/remote-entry.ts"
+    },
+    "./RemoteButton": {
+      "@microfe-nx/source": "./src/components/remote-button.tsx",
+      "types": "./src/components/remote-button.tsx",
+      "import": "./src/components/remote-button.tsx",
+      "default": "./src/components/remote-button.tsx"
     }
   },
   "types": "./src/remote-entry.ts"

@@ -12,6 +12,15 @@ export default [
             "**/*.jsx"
         ],
         // Override or add rules here
-        rules: {}
+        rules: {
+            "@nx/enforce-module-boundaries": [
+                "error",
+                {
+                    allow: [
+                        "^remote3/.*"
+                    ]
+                }
+            ]
+        }
     }
 ];

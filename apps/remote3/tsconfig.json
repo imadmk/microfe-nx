@@ -1,6 +1,10 @@
 {
   "files": [],
-  "include": [],
+  "include": [
+    // this is needed for cssmodule.d.ts
+    // "src"
+    "types"
+  ],
   "references": [
     {
       "path": "./tsconfig.app.json"

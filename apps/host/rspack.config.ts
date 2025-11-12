@@ -8,6 +8,7 @@ import config from './module-federation.config';
 export default {
   output: {
     path: join(__dirname, 'dist'),
+    // automatically derived by who was loading it
     publicPath: 'auto'
   },
   devServer: {
@@ -34,7 +35,7 @@ export default {
       // See: https://react-svgr.com/
       // svgr: false
     }),
-    new NxModuleFederationPlugin({ config }, { dts: false }),
+    new NxModuleFederationPlugin({ config }, { dts: true }),
     new NxModuleFederationDevServerPlugin({ config }),
   ],
 };
