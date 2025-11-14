@@ -10,7 +10,8 @@
           "port": 4200
         },
         "dependsOn": [
-          "typecheck"
+          "typecheck",
+          "remote3:serve"
         ]
       },
       "build": {

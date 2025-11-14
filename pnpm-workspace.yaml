@@ -1,3 +1,11 @@
 packages:
-  - "apps/*"
-  - "apps/react/with-remotes/*"
+  - apps/*
+  - apps/react/with-remotes/*
+
+# ignoredBuiltDependencies:
+#   - '@parcel/watcher'
+#   - '@swc/core'
+#   - cypress
+#   - esbuild
+#   - nx
+#   - unrs-resolver

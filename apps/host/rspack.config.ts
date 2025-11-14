@@ -18,6 +18,10 @@ export default {
       disableDotRule: true,
       htmlAcceptHeaders: ['text/html', 'application/xhtml+xml'],
     },
+    // Add headers for CORS if needed
+    headers: {
+      "Access-Control-Allow-Origin": "*",
+    },
   },
   plugins: [
     new NxAppRspackPlugin({
