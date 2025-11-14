@@ -13,11 +13,11 @@
       "@nx/react/typings/image.d.ts"
     ],
     "rootDir": "src",
-    // "paths": {
-    //   "remote3/*": [
-    //     "apps/host/@mf-types/remote3/*"
-    //   ]
-    // }
+    "paths": {
+      "remote3/*": [
+        "apps/host/@mf-types/remote3/*"
+      ]
+    }
   },
   "exclude": [
     "out-tsc",

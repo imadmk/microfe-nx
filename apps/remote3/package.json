@@ -10,8 +10,7 @@
           "port": 4204
         },
         "dependsOn": [
-          "typecheck",
-          "host:serve"
+          "typecheck"
         ]
       },
       "build": {

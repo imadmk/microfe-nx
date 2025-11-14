@@ -1,1 +1,1 @@
-{"version":3,"file":"remote-button.d.ts","sourceRoot":"","sources":["../../../../../../../src/components/remote-button.tsx"],"names":[],"mappings":"AAEA,MAAM,CAAC,OAAO,UAAU,YAAY,4CAEnC"}
+{"version":3,"file":"remote-button.d.ts","sourceRoot":"","sources":["../../../../../../../src/components/remote-button.tsx"],"names":[],"mappings":"AAGA,UAAU,mBAAmB;IAC3B,KAAK,CAAC,EAAE,MAAM,CAAC;CAChB;AAED,MAAM,CAAC,OAAO,UAAU,YAAY,CAAC,EAAE,KAAyB,EAAE,EAAE,mBAAmB,2CA0KtF"}

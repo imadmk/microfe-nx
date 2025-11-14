@@ -5,6 +5,7 @@ const config: ModuleFederationConfig = {
   exposes: {
     './Module': './src/remote-entry.ts',
     './RemoteButton': './src/components/remote-button',
+    './NatureCarousel': './src/components/nature-carousel',
   },
 };
 
