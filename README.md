@@ -1,82 +1,238 @@
-# MicrofeNx
+# 🚀 Microfrontend NX Workspace
+
+A modern microfrontend architecture built with **Nx**, **Module Federation**, and **React**. This project demonstrates how to build scalable, federated applications with shared components and independent deployment capabilities.
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is almost ready ✨.
+## 🏗️ Architecture
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+This workspace contains multiple federated applications:
 
-## Finish your CI setup
+- **`host`** - Main shell application that consumes remote modules
+- **`remote3`** - Standalone microfrontend with product catalog and routing
+- **`shell`**, **`remote1`**, **`remote2`** - Additional federated applications for learning
 
-[Click here to finish setting up your workspace!](https://cloud.nx.app/connect/4syc06ncdl)
+### 🎯 Remote3 Features
 
+Remote3 is a complete e-commerce-style microfrontend featuring:
+- **Product Grid**: 8 beautifully designed product cards
+- **Product Details**: Detailed product pages with specifications
+- **React Router**: Client-side routing with smooth navigation
+- **View Transitions**: Smooth image transitions between pages
+- **Responsive Design**: Mobile-first approach with modern CSS
+- **Component Showcase**: Interactive button gallery and nature carousel
 
-## Run tasks
+## 🚀 Quick Start
 
-To run the dev server for your app, use:
+### Prerequisites
+- Node.js (v18 or higher)
+- pnpm (recommended package manager)
 
-```sh
-npx nx serve host
+### Installation
+
+```bash
+# Clone the repository
+git clone <repository-url>
+cd microfe-nx
+
+# Install dependencies
+pnpm install
 ```
 
-To create a production bundle:
+### Development
 
-```sh
+#### Run the Host Application
+```bash
+npx nx serve host
+```
+The host app will be available at `http://localhost:4200`
+
+#### Run Remote3 Independently
+```bash
+npx nx serve remote3
+```
+Remote3 will be available at `http://localhost:4204`
+
+#### Run All Applications
+```bash
+# Start all remotes and host
+npx nx run-many --target=serve --projects=remote1,remote2,remote3,shell,host
+```
+
+### Production Build
+
+```bash
+# Build all applications
+npx nx run-many --target=build --all
+
+# Build specific application
+npx nx build remote3
 npx nx build host
 ```
 
-To see all available targets to run for a project, run:
+## 📁 Project Structure
 
-```sh
-npx nx show project host
+```
+apps/
+├── host/                 # Main shell application
+├── remote3/             # E-commerce microfrontend
+│   ├── src/
+│   │   ├── app/         # Main app component with routing
+│   │   ├── components/  # Reusable components
+│   │   │   ├── home.tsx           # Home page component
+│   │   │   ├── product-grid.tsx   # Product catalog
+│   │   │   ├── product-detail.tsx # Product detail pages
+│   │   │   ├── remote-button.tsx  # Interactive button showcase
+│   │   │   └── nature-carousel.tsx # Image carousel
+│   │   └── bootstrap.tsx
+│   └── module-federation.config.ts
+├── shell/               # Alternative shell
+├── remote1/            # Demo remote app
+└── remote2/            # Demo remote app
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
+## 🛠️ Technology Stack
 
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+- **Framework**: React 19 + TypeScript
+- **Build Tool**: Rspack with Module Federation
+- **Styling**: CSS Modules with modern CSS features
+- **Routing**: React Router DOM
+- **Monorepo**: Nx workspace
+- **Package Manager**: pnpm
+- **Testing**: Jest + Testing Library
+- **E2E Testing**: Playwright/Cypress
 
-## Add new projects
+## 🔧 Available Commands
 
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
+### Development
+```bash
+# Serve applications
+npx nx serve <app-name>
+npx nx serve remote3
+npx nx serve host
 
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
-
-```sh
-npx nx g @nx/react:app demo
+# Watch mode for development
+npx nx serve remote3 --watch
 ```
 
-To generate a new library, use:
+### Building
+```bash
+# Build for production
+npx nx build <app-name>
+npx nx build remote3 --prod
 
-```sh
-npx nx g @nx/react:lib mylib
+# Build all projects
+npx nx run-many --target=build --all
 ```
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+### Testing
+```bash
+# Run unit tests
+npx nx test <app-name>
+npx nx test remote3
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+# Run e2e tests
+npx nx e2e <app-name>-e2e
+npx nx e2e remote3-e2e
 
+# Run tests for all projects
+npx nx run-many --target=test --all
+```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### Code Quality
+```bash
+# Lint code
+npx nx lint <app-name>
+npx nx lint remote3
 
-## Install Nx Console
+# Type checking
+npx nx typecheck <app-name>
+```
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+## 🎨 Module Federation
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+Each remote application exposes components that can be consumed by the host:
 
-## Useful links
+### Remote3 Exports
+- `./Module` - Main application component
+- `./RemoteButton` - Interactive button showcase
+- `./NatureCarousel` - Image carousel component
 
-Learn more:
+### Configuration
+Module Federation is configured in `module-federation.config.ts` for each application.
 
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## 📱 Features Showcase
 
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### Remote3 Application
+
+#### 🛍️ Product Catalog
+- Grid layout with 8 premium products
+- Hover effects and smooth transitions
+- Responsive design for all devices
+- Click to navigate to product details
+
+#### 📄 Product Details
+- Comprehensive product information
+- Technical specifications
+- Key features with checkmarks
+- Smooth image transitions using View Transitions API
+- Back navigation to product grid
+
+#### 🎨 Component Gallery
+- Interactive button showcase with multiple variants
+- Nature-themed image carousel with auto-play
+- Technical details and architecture information
+
+## 🔍 Development Tools
+
+### Nx Console
+Install the Nx Console extension for VS Code to get enhanced developer experience:
+- Visual project graph
+- Generate code with UI
+- Run tasks from the sidebar
+
+[Install Nx Console](https://nx.dev/getting-started/editor-setup)
+
+### Useful Commands
+```bash
+# Visualize project dependencies
+npx nx graph
+
+# Generate new components
+npx nx g @nx/react:component my-component --project=remote3
+
+# Show project details
+npx nx show project remote3
+
+# List available generators
+npx nx list @nx/react
+```
+
+## 🚀 Deployment
+
+Each application can be deployed independently:
+
+1. **Build the application**: `npx nx build <app-name>`
+2. **Deploy the `dist` folder** to your hosting platform
+3. **Update Module Federation URLs** in production configurations
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Make your changes and add tests
+4. Run the test suite: `npx nx run-many --target=test --all`
+5. Commit your changes: `git commit -m 'Add amazing feature'`
+6. Push to the branch: `git push origin feature/amazing-feature`
+7. Open a Pull Request
+
+## 📚 Learn More
+
+- [Nx Documentation](https://nx.dev)
+- [Module Federation Guide](https://module-federation.github.io/)
+- [React Router Documentation](https://reactrouter.com/)
+- [CSS View Transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API)
+
+## 📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
