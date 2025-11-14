@@ -18,7 +18,7 @@ export function App() {
 
         <Routes>
           <Route path="/" element={<Home />} />
-          <Route path="/remote3" element={<Home />} />
+          <Route path="/product" element={<Home />} />
           <Route path="/product/:id" element={<ProductDetail />} />
         </Routes>
 

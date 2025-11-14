@@ -154,7 +154,7 @@ export function ProductDetail() {
         <div className={appStyles.section}>
           <h2>Product Not Found</h2>
           <p>The product you're looking for doesn't exist.</p>
-          <Link to="/" className={styles.backButton}>← Back to Home</Link>
+          <Link to="/product" className={styles.backButton}>← Back to Home</Link>
         </div>
       </div>
     );
@@ -163,7 +163,7 @@ export function ProductDetail() {
   return (
     <div className={appStyles.main}>
       <div className={styles.productDetail}>
-        <Link to="/" className={styles.backButton}>← Back to Products</Link>
+        <Link to="/product" className={styles.backButton}>← Back to Products</Link>
 
         <div className={styles.productContent}>
           <div className={styles.productImageSection}>

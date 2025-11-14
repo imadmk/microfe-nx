@@ -25,7 +25,7 @@ export function App() {
 
                 <section className={styles.section}>
                   <div className={styles.sectionHeader}>
-                    <h1 className={styles.pageTitle}>Microfrontend Dashboard</h1>
+                    <h1 className={styles.pageTitle}>Remote3 Components</h1>
                     <p className={styles.pageDescription}>
                       Welcome to the host application showcasing federated components from remotes
                     </p>
@@ -48,7 +48,7 @@ export function App() {
               </div>
             } />
 
-            <Route path="/remote3" element={
+            <Route path="/product/*" element={
               <div className={styles.remotePage}>
                 <div className={styles.pageHeader}>
                   <h1 className={styles.pageTitle}>Remote3 Components</h1>

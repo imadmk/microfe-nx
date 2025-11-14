@@ -14,7 +14,7 @@ const navigationItems: NavigationItem[] = [
     description: 'Main dashboard'
   },
   {
-    path: '/remote3',
+    path: '/product',
     label: 'Remote3',
     description: 'Federated components'
   }
